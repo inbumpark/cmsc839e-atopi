@@ -465,7 +465,7 @@ python -m derm_eval.chains results/mcq_gemma3_4b results/mcq_gemma3_4b_chains --
 ```
 Configs: `configs/mcq.yaml` (Qwen3-VL 8B → `results/mcq`), `configs/mcq_medgemma4b.yaml`, `configs/mcq_gemma3_4b.yaml`. The rerun uses `configs/mcq_far.yaml`, `configs/mcq_far_medgemma4b.yaml` and `configs/mcq_far_gemma3_4b.yaml` the same way (→ `results/mcq_far*`).
 
-The markdown tables in this section are printed by `python scripts/results_tables.py` (random distractors) and `python scripts/results_tables.py --set far`. On the cluster each run was split into 4–6 shards (`--shard I/N`, one Ollama server per GPU) and merged with `python -m derm_eval.merge`.
+The markdown tables in this section are printed by `python scripts/results_tables.py` (random distractors) and `python scripts/results_tables.py --set far`. The script also prints 95% case-level CIs for the paired accuracy and confidence differences and for mean confidence, and which field the middle turn of each chain gave. `python scripts/reviewer_tables.py [--set far] [--example]` adds the same-field comparison (samples where both 1→2 and 1→3 gave `duration`), AUROC with case-level CIs, and agreement with dermatologist confidence for the MCQ and confidence-only tasks. Their saved outputs are in `results/reviewer_tables/`. On the cluster each run was split into 4–6 shards (`--shard I/N`, one Ollama server per GPU) and merged with `python -m derm_eval.merge`.
 
 ---
 
@@ -486,7 +486,8 @@ derm_eval/mcq.py       multiple-choice options (Eczema + sampled or fixed distra
 derm_eval/conf.py      analysis of confidence-only runs (configs/conf.yaml)
 scripts/make_sample_data.py   synthetic smoke-test data
 scripts/rank_mcq_distractors.py  rank SCIN labels by how rarely they co-occur with Eczema
-scripts/results_tables.py     print the README results tables
+scripts/results_tables.py     print the README results tables (+ CIs on differences and confidence)
+scripts/reviewer_tables.py    same-field (duration) comparison, AUROC CIs, dermatologist agreement
 data_parser.py         SCIN (GCS) -> data/cases.jsonl + data/images/ (Eczema cases)
 tests/                 pytest suite (mock model)
 ```
